@@ -1,12 +1,12 @@
 class Student:
-    def __init__(self, pib, group_number, birth_date, address):
-        self.__pib = pib
+    def __init__(self, full_name, group_number, birth_date, address):
+        self.__full_name = full_name
         self.__group_number = group_number
         self.__birth_date = birth_date
         self.__address = address
 
-    def get_pib(self):
-        return self.__pib
+    def get_full_name(self):
+        return self.__full_name
 
     def get_group_number(self):
         return self.__group_number
@@ -17,8 +17,8 @@ class Student:
     def get_address(self):
         return self.__address
 
-    def set_pib(self, pib):
-        self.__pib = pib
+    def set_full_name(self, full_name):
+        self.__full_name = full_name
 
     def set_group_number(self, group_number):
         self.__group_number = group_number
