@@ -1,5 +1,3 @@
-import sqlite3
-
 class StudentDB:
     def __init__(self, db_name="students.db"):
         self.conn = sqlite3.connect(db_name)
@@ -20,6 +18,29 @@ class StudentDB:
         """)
         self.conn.commit()
 
+    def insert_student(self, pib, group_number, birth_date, address, real_avg, desired_avg):
+        self.cursor.execute("""
+            INSERT INTO students (pib, group_number, birth_date, address, real_average, desired_average)
+            VALUES (?, ?, ?, ?, ?, ?)
+        """, (pib, group_number, birth_date, address, real_avg, desired_avg))
+        self.conn.commit()
+
+    def update_student(self, student_id, real_avg, desired_avg):
+        self.cursor.execute("""
+            UPDATE students 
+            SET real_average = ?, desired_average = ?
+            WHERE id = ?
+        """, (real_avg, desired_avg, student_id))
+        self.conn.commit()
+
+    def delete_student(self, student_id):
+        self.cursor.execute("DELETE FROM students WHERE id = ?", (student_id,))
+        self.conn.commit()
+
+    def show_all(self):
+        self.cursor.execute("SELECT * FROM students")
+        for row in self.cursor.fetchall():
+            print(row)
+
     def close(self):
         self.conn.close()
-
