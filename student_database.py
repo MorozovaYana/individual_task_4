@@ -1,3 +1,5 @@
+import sqlite3
+
 class StudentDB:
     def __init__(self, db_name="students.db"):
         self.conn = sqlite3.connect(db_name)
@@ -8,7 +10,7 @@ class StudentDB:
         self.cursor.execute("""
         CREATE TABLE IF NOT EXISTS students (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            pib TEXT NOT NULL,
+            full_name TEXT NOT NULL,
             group_number TEXT,
             birth_date TEXT,
             address TEXT,
@@ -18,11 +20,11 @@ class StudentDB:
         """)
         self.conn.commit()
 
-    def insert_student(self, pib, group_number, birth_date, address, real_avg, desired_avg):
+    def insert_student(self, full_name, group_number, birth_date, address, real_avg, desired_avg):
         self.cursor.execute("""
-            INSERT INTO students (pib, group_number, birth_date, address, real_average, desired_average)
+            INSERT INTO students (full_name, group_number, birth_date, address, real_average, desired_average)
             VALUES (?, ?, ?, ?, ?, ?)
-        """, (pib, group_number, birth_date, address, real_avg, desired_avg))
+        """, (full_name, group_number, birth_date, address, real_avg, desired_avg))
         self.conn.commit()
 
     def update_student(self, student_id, real_avg, desired_avg):
