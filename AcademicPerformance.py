@@ -1,6 +1,11 @@
-from abc import ABC
+from abc import ABC, abstractmethod
 
 class AcademicPerformance(ABC):
     def __init__(self, subjects, grades):
         self.subjects = subjects
         self.grades = grades
+
+    @abstractmethod
+    def average_grade(self):
+        pass
+
